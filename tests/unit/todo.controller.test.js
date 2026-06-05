@@ -3,6 +3,8 @@ const TodoModel = require('../../models/todo.model')
 const httpMocks = require('node-mocks-http')
 const newTodo = require('../mock-data/new-todo.json')
 
+TodoModel.create = jest.fn()
+
 let req, res, next
 beforeEach(() => {
   req = httpMocks.createRequest()
