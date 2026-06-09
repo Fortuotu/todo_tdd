@@ -67,4 +67,16 @@ describe(endpointUrl, () => {
       .send(testData)
     expect(res.statusCode).toBe(404)
   })
+  it("DELETE " + endpointUrl, async () => {
+    const res = await request(app)
+      .delete(endpointUrl + newTodoId)
+    expect(res.statusCode).toBe(200)
+    expect(res.body.title).toBe(testData.title)
+    expect(res.body.done).toBe(testData.done)
+  })
+  it("DELETE todoby id doesn't exist " + endpointUrl + ":todoId", async () => {
+    const response = await request(app)
+      .delete(endpointUrl + notExistingTodoId)
+    expect(response.statusCode).toBe(404)
+  })
 })
